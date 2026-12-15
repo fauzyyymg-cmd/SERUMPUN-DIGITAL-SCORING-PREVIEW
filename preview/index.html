@@ -4,83 +4,144 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d35">
-  <title>Preview | SERUMPUN DIGITAL SCORING</title>
+  <title>SERUMPUN DIGITAL SCORING</title>
   <link rel="stylesheet" href="./assets/app.css">
   <style>
-    .preview-note{margin:18px 0;padding:12px 15px;border:1px solid #d9bd78;border-radius:12px;background:#fffaf0;color:#5d4a20;font-size:13px;line-height:1.55}
-    .preview-tag{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 10px;border:1px solid #d9bd78;border-radius:999px;color:#8a6b25;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
-    .preview-tag i{width:7px;height:7px;border-radius:50%;background:#c69a38}
-    .preview-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .preview-actions button{width:auto;flex:1;min-width:180px}
-    .preview-secondary{background:transparent!important;color:var(--navy,#101d35)!important;border:1px solid var(--line,#ddd)!important}
-    .preview-dashboard{margin-top:22px}
-    .preview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-    .preview-stat{padding:16px;border:1px solid var(--line,#e7e2d8);border-radius:14px;background:#fff}
-    .preview-stat span{display:block;color:#7c7b78;font-size:11px;letter-spacing:.07em}
-    .preview-stat strong{display:block;margin-top:8px;color:#15223a;font-size:24px}
-    .preview-event{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line,#e7e2d8)}
-    .preview-event strong,.preview-event span{display:block}
-    .preview-event span{margin-top:5px;color:#777;font-size:12px}
-    [hidden]{display:none!important}
-    @media(max-width:600px){.preview-stats{grid-template-columns:1fr}.preview-tag{font-size:9px}.topbar{flex-wrap:wrap}.preview-event{align-items:flex-start;flex-direction:column}}
+    body{background:#0b1528}
+    .shell{width:min(1440px,100% - 32px)}
+    .topbar{min-height:82px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand-mark{flex:0 0 46px}
+    .top-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px}
+    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75c99b;margin-right:7px}
+    .app-layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:25px;padding:25px 0 40px}
+    .sidebar{border-right:1px solid var(--line);padding:8px 18px 20px 0}
+    .side-label{font-size:9px;color:#8995a8;letter-spacing:.18em;font-weight:800;margin:18px 0 10px}
+    .nav-list{display:grid;gap:5px}
+    .nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:43px;padding:10px 12px;border:1px solid transparent;background:transparent;color:#c4ccda;text-align:left;font-size:11px;letter-spacing:.04em;font-weight:650;margin:0}
+    .nav-item .nav-icon{width:20px;text-align:center;color:#c9a85c;font-size:16px}
+    .nav-item.active{background:rgba(201,168,92,.12);border-color:rgba(201,168,92,.25);color:#f4efdf}
+    .sidebar-note{margin-top:28px;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;line-height:1.7}
+    .sidebar-note strong{display:block;color:var(--gold);font-size:9px;letter-spacing:.13em;margin-bottom:5px}
+    .main-content{min-width:0}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:8px 0 25px}
+    .page-head h2{font-family:Georgia,serif;font-size:clamp(27px,4vw,38px);font-weight:500;margin:0;color:var(--cream)}
+    .page-head .intro{margin:7px 0 0}
+    .primary-btn,.outline-btn{width:auto;margin:0;white-space:nowrap}
+    .outline-btn{background:transparent;color:var(--cream);border-color:var(--line)}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
+    .metric{padding:17px 18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));min-width:0}
+    .metric-label{font-size:9px;letter-spacing:.13em;color:#9ca8b8;font-weight:750}
+    .metric-value{font-size:29px;color:var(--cream);font-family:Georgia,serif;margin-top:9px}
+    .metric-foot{font-size:10px;color:#8e9bad;margin-top:5px}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:16px}
+    .panel{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:20px;min-width:0}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .panel-head h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:0}
+    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
+    .text-link{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
+    .event-card{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .event-card:first-of-type{border-top:0}
+    .event-card strong{font-size:13px;display:block;color:var(--cream)}
+    .event-card small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
+    .status{font-size:9px;letter-spacing:.1em;font-weight:800;white-space:nowrap}
+    .status.active{color:#83d3a7}.status.draft{color:#e5bd77}
+    .quick-list{display:grid;gap:0}
+    .quick-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+    .quick-row:first-child{border-top:0}
+    .quick-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font-size:15px}
+    .quick-row strong{font-size:11px;display:block}
+    .quick-row small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+    .section-view{display:none}.section-view.active{display:block}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:520px}
+    th{text-align:left;color:#9ca8b8;font-size:9px;letter-spacing:.12em;font-weight:750;padding:12px 10px;border-bottom:1px solid var(--line)}
+    td{padding:14px 10px;border-bottom:1px solid rgba(201,168,92,.13);font-size:11px;color:#e5e9ef}
+    td small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .empty-hint{color:var(--muted);font-size:11px;line-height:1.7;padding:18px 0}
+    .form-panel{display:none;margin-bottom:18px}.form-panel.open{display:block}
+    .demo-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+    .demo-form label{margin:0 0 7px}.demo-form input{min-width:0}
+    .notice{margin-top:18px;padding:11px 13px;border-left:2px solid var(--gold);background:rgba(201,168,92,.07);color:#b9c2cf;font-size:10px;line-height:1.6}
+    footer{margin-top:0}
+    @media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
+    @media(max-width:650px){.shell{width:calc(100% - 22px)}.topbar{min-height:72px}.top-meta{font-size:0}.app-layout{grid-template-columns:1fr;gap:15px;padding-top:12px}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px;overflow-x:auto}.side-label,.sidebar-note{display:none}.nav-list{display:flex;min-width:max-content;gap:5px}.nav-item{width:auto;min-height:39px;padding:8px 11px;font-size:9px}.nav-item .nav-icon{width:auto}.page-head{align-items:flex-start;flex-direction:column;margin:12px 0 18px}.page-head .primary-btn{width:100%}.metric{padding:14px}.metric-value{font-size:25px}.panel{padding:15px}.demo-form{grid-template-columns:1fr}.demo-form button{width:100%}footer{font-size:8px}}
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand-mark">S</div>
-      <div><p class="eyebrow">INTERNAL COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
-      <span class="preview-tag"><i></i> WEB PREVIEW</span>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><p class="eyebrow">INTERNAL COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
+      </div>
+      <div class="top-meta"><span><i class="live-dot"></i>WORKSPACE DEMO</span><span>v1.0 PREVIEW</span></div>
     </header>
 
-    <div class="preview-note"><strong>MODE PRATINJAU TAMPILAN.</strong> Halaman ini hanya untuk melihat desain di browser. Login, database, dan penyimpanan belum terhubung.</div>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="side-label">MENU UTAMA</p>
+        <nav class="nav-list" aria-label="Navigasi utama">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+          <button class="nav-item" data-view="events"><span class="nav-icon">▤</span>Kejuaraan</button>
+          <button class="nav-item" data-view="arenas"><span class="nav-icon">▧</span>Gelanggang</button>
+          <button class="nav-item" data-view="staff"><span class="nav-icon">♙</span>Petugas</button>
+        </nav>
+        <p class="side-label">SISTEM</p>
+        <nav class="nav-list">
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
+        </nav>
+        <div class="sidebar-note"><strong>SERUMPUN MANAGEMENT</strong>Platform pengelolaan kejuaraan pencak silat untuk kebutuhan internal tim dan staf SERUMPUN.</div>
+      </aside>
 
-    <section id="preview-login" class="login-wrap">
-      <div class="login-card">
-        <p class="eyebrow">AKSES INTERNAL SERUMPUN</p>
-        <h2>Masuk ke sistem</h2>
-        <p class="intro">Gunakan akun yang diberikan oleh Super Admin atau Admin Event.</p>
-        <form onsubmit="return false">
-          <label for="preview-user">USERNAME</label>
-          <input id="preview-user" autocomplete="off" placeholder="Masukkan username" disabled>
-          <label for="preview-pass">PASSWORD</label>
-          <input id="preview-pass" type="password" placeholder="Masukkan password" disabled>
-          <button type="button" disabled style="opacity:.65;cursor:not-allowed">MASUK (BELUM AKTIF)</button>
-        </form>
-        <div class="preview-actions">
-          <button id="show-dashboard" type="button">LIHAT CONTOH DASHBOARD</button>
-        </div>
-      </div>
-    </section>
+      <section class="main-content">
+        <section class="section-view active" id="view-dashboard">
+          <div class="page-head"><div><p class="eyebrow">WORKSPACE ADMIN EVENT</p><h2>Dashboard</h2><p class="intro">Ringkasan pengelolaan kejuaraan dan aktivitas gelanggang.</p></div><button class="primary-btn" data-go="events">+ KELOLA KEJUARAAN</button></div>
+          <div class="metric-grid">
+            <article class="metric"><div class="metric-label">TOTAL KEJUARAAN</div><div class="metric-value">02</div><div class="metric-foot">1 aktif · 1 persiapan</div></article>
+            <article class="metric"><div class="metric-label">GELANGGANG</div><div class="metric-value">04</div><div class="metric-foot">Terdaftar pada kejuaraan</div></article>
+            <article class="metric"><div class="metric-label">AKUN PETUGAS</div><div class="metric-value">18</div><div class="metric-foot">Akun terdaftar</div></article>
+            <article class="metric"><div class="metric-label">STATUS SISTEM</div><div class="metric-value" style="font-size:21px;color:#83d3a7">SIAP</div><div class="metric-foot">Mode pratinjau antarmuka</div></article>
+          </div>
+          <div class="content-grid">
+            <section class="panel"><div class="panel-head"><div><h3>Kejuaraan Terbaru</h3><p>Daftar kegiatan yang dikelola</p></div><span class="text-link" data-go="events">LIHAT SEMUA</span></div>
+              <article class="event-card"><div><strong>Kejuaraan Internal SERUMPUN</strong><small>15–17 Desember 2026 · 2 Gelanggang</small></div><span class="status active">AKTIF</span></article>
+              <article class="event-card"><div><strong>Uji Coba Sistem Penilaian</strong><small>Dalam persiapan · 2 Gelanggang</small></div><span class="status draft">PERSIAPAN</span></article>
+            </section>
+            <section class="panel"><div class="panel-head"><div><h3>Akses Cepat</h3><p>Menu pengelolaan utama</p></div></div>
+              <div class="quick-list">
+                <div class="quick-row" data-go="events"><span class="quick-icon">▤</span><div><strong>Kelola Kejuaraan</strong><small>Buat dan atur kegiatan</small></div></div>
+                <div class="quick-row" data-go="arenas"><span class="quick-icon">▧</span><div><strong>Kelola Gelanggang</strong><small>Atur gelanggang kejuaraan</small></div></div>
+                <div class="quick-row" data-go="staff"><span class="quick-icon">♙</span><div><strong>Kelola Petugas</strong><small>Atur akun dan peran</small></div></div>
+              </div>
+            </section>
+          </div>
+          <div class="notice">Tampilan ini menggunakan data contoh agar alur dan desain aplikasi dapat ditinjau. Belum terhubung ke server maupun database.</div>
+        </section>
 
-    <section id="preview-dashboard" class="preview-dashboard" hidden>
-      <div class="workspace-heading">
-        <div><p class="eyebrow">WORKSPACE INTERNAL · CONTOH</p><h2>Selamat datang, Admin Event</h2><p class="intro">Panel contoh untuk melihat arah tampilan pengelolaan.</p></div>
-        <button id="back-login" class="button-secondary" type="button">KEMBALI</button>
-      </div>
-      <section class="management-panel">
-        <div class="section-heading"><div><p class="eyebrow">RINGKASAN</p><h3>Dashboard Kejuaraan</h3><p class="intro">Contoh tampilan data, bukan data kejuaraan sungguhan.</p></div></div>
-        <div class="preview-stats">
-          <div class="preview-stat"><span>KEJUARAAN AKTIF</span><strong>02</strong></div>
-          <div class="preview-stat"><span>GELANGGANG</span><strong>04</strong></div>
-          <div class="preview-stat"><span>AKUN PETUGAS</span><strong>18</strong></div>
-        </div>
-        <div class="list-heading"><h4>Daftar Kejuaraan</h4></div>
-        <div class="preview-event"><div><strong>Kejuaraan Internal SERUMPUN</strong><span>15–17 Desember 2026 · 2 Gelanggang</span></div><span class="status-active">AKTIF</span></div>
-        <div class="preview-event"><div><strong>Uji Coba Sistem Penilaian</strong><span>Dalam persiapan · 2 Gelanggang</span></div><span class="status-inactive">DRAFT</span></div>
+        <section class="section-view" id="view-events">
+          <div class="page-head"><div><p class="eyebrow">MANAJEMEN KEGIATAN</p><h2>Kejuaraan</h2><p class="intro">Buat dan kelola kejuaraan internal SERUMPUN.</p></div><button class="primary-btn" id="toggle-event-form">+ TAMBAH KEJUARAAN</button></div>
+          <section class="panel form-panel" id="event-form-panel"><div class="panel-head"><div><h3>Kejuaraan Baru</h3><p>Form simulasi pembuatan kejuaraan</p></div></div><form class="demo-form" id="demo-event-form"><div><label for="demo-event-name">NAMA KEJUARAAN</label><input id="demo-event-name" required placeholder="Masukkan nama kejuaraan"></div><div><label for="demo-event-date">TANGGAL MULAI</label><input id="demo-event-date" type="date" required></div><button type="submit">SIMPAN CONTOH</button></form></section>
+          <section class="panel"><div class="panel-head"><div><h3>Daftar Kejuaraan</h3><p>Seluruh kejuaraan pada workspace</p></div></div><div class="table-wrap"><table><thead><tr><th>NAMA KEJUARAAN</th><th>TANGGAL</th><th>GELANGGANG</th><th>STATUS</th></tr></thead><tbody id="event-table"><tr><td>Kejuaraan Internal SERUMPUN<small>ID: EVT-2026-001</small></td><td>15–17 Des 2026</td><td>2</td><td><span class="status active">AKTIF</span></td></tr><tr><td>Uji Coba Sistem Penilaian<small>ID: EVT-2026-002</small></td><td>Belum ditentukan</td><td>2</td><td><span class="status draft">PERSIAPAN</span></td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="section-view" id="view-arenas">
+          <div class="page-head"><div><p class="eyebrow">OPERASIONAL KEJUARAAN</p><h2>Gelanggang</h2><p class="intro">Daftar gelanggang dan kesiapan perangkat operasional.</p></div></div>
+          <section class="panel"><div class="panel-head"><div><h3>Daftar Gelanggang</h3><p>Contoh konfigurasi gelanggang</p></div></div><div class="table-wrap"><table><thead><tr><th>GELANGGANG</th><th>KEJUARAAN</th><th>OPERATOR</th><th>STATUS</th></tr></thead><tbody><tr><td>Gelanggang 1<small>Arena utama</small></td><td>Kejuaraan Internal SERUMPUN</td><td>Operator Teknis 01</td><td><span class="status active">SIAP</span></td></tr><tr><td>Gelanggang 2<small>Arena pendamping</small></td><td>Kejuaraan Internal SERUMPUN</td><td>Operator Teknis 02</td><td><span class="status active">SIAP</span></td></tr><tr><td>Gelanggang 3</td><td>Uji Coba Sistem Penilaian</td><td>Belum ditugaskan</td><td><span class="status draft">PERSIAPAN</span></td></tr><tr><td>Gelanggang 4</td><td>Uji Coba Sistem Penilaian</td><td>Belum ditugaskan</td><td><span class="status draft">PERSIAPAN</span></td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="section-view" id="view-staff">
+          <div class="page-head"><div><p class="eyebrow">MANAJEMEN PENGGUNA</p><h2>Petugas</h2><p class="intro">Pengelolaan akun dan pembagian peran petugas.</p></div></div>
+          <section class="panel"><div class="panel-head"><div><h3>Susunan Petugas</h3><p>Contoh kebutuhan personel kejuaraan</p></div></div><div class="table-wrap"><table><thead><tr><th>PERAN</th><th>JUMLAH</th><th>TUGAS UTAMA</th></tr></thead><tbody><tr><td>Dewan Gelanggang</td><td>02</td><td>Pengawasan dan kewenangan gelanggang</td></tr><tr><td>Operator Teknis</td><td>02</td><td>Pengelolaan teknis pertandingan</td></tr><tr><td>Operator Timer</td><td>04</td><td>Pengelolaan waktu pertandingan</td></tr><tr><td>Operator Monitor</td><td>02</td><td>Menampilkan informasi pertandingan</td></tr><tr><td>Juri</td><td>08</td><td>Petugas penilaian</td></tr><tr><td>Operator Streaming</td><td>Sesuai kebutuhan</td><td>Mengelola siaran langsung</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="section-view" id="view-settings">
+          <div class="page-head"><div><p class="eyebrow">KONFIGURASI</p><h2>Pengaturan</h2><p class="intro">Informasi sistem dan identitas workspace.</p></div></div>
+          <section class="panel"><div class="panel-head"><div><h3>Identitas Sistem</h3><p>Informasi aplikasi</p></div></div><div class="quick-list"><div class="quick-row"><div><strong>Nama aplikasi</strong><small>SERUMPUN DIGITAL SCORING</small></div></div><div class="quick-row"><div><strong>Penggunaan</strong><small>Internal tim dan staf SERUMPUN</small></div></div><div class="quick-row"><div><strong>Penyimpanan</strong><small>SQLite lokal pada server operasional</small></div></div><div class="quick-row"><div><strong>Status preview</strong><small>Antarmuka statis · belum terhubung backend</small></div></div></div></section>
+        </section>
       </section>
-      <section class="management-panel">
-        <div class="section-heading"><div><p class="eyebrow">PENGELOLAAN</p><h3>Penugasan Petugas</h3><p class="intro">Contoh susunan peran dalam satu kejuaraan.</p></div></div>
-        <div class="preview-event"><div><strong>Dewan Gelanggang</strong><span>Verifikasi dan kewenangan penilaian</span></div><strong>02</strong></div>
-        <div class="preview-event"><div><strong>Operator Teknis</strong><span>Memantau jalannya pertandingan</span></div><strong>02</strong></div>
-        <div class="preview-event"><div><strong>Operator Timer</strong><span>Mengelola waktu pertandingan</span></div><strong>04</strong></div>
-        <div class="preview-event"><div><strong>Operator Monitor</strong><span>Menampilkan informasi pertandingan</span></div><strong>02</strong></div>
-        <div class="preview-event"><div><strong>Juri</strong><span>Petugas penilaian</span></div><strong>08</strong></div>
-        <div class="preview-event"><div><strong>Operator Streaming</strong><span>Opsional sesuai kebutuhan</span></div><strong>00</strong></div>
-      </section>
-    </section>
-
-    <footer><span>BEYOND EVENT, POWERED BY TECHNOLOGY</span><span>WEB PREVIEW · UI ONLY</span></footer>
+    </div>
+    <footer><span>BEYOND EVENT, POWERED BY TECHNOLOGY</span><span>SERUMPUN DIGITAL SCORING · WEB PREVIEW</span></footer>
   </main>
   <script src="./preview.js"></script>
 </body>
