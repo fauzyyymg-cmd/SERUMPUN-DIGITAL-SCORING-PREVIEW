@@ -73,7 +73,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark">S</div>
-        <div><p class="eyebrow">INTERNAL COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
+        <div><p class="eyebrow">PUBLIC DEMO · COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
       </div>
       <div class="top-meta"><span><i class="live-dot"></i>WORKSPACE DEMO</span><span>v1.0 PREVIEW</span></div>
     </header>
@@ -86,12 +86,16 @@
           <button class="nav-item" data-view="events"><span class="nav-icon">▤</span>Kejuaraan</button>
           <button class="nav-item" data-view="arenas"><span class="nav-icon">▧</span>Gelanggang</button>
           <button class="nav-item" data-view="staff"><span class="nav-icon">♙</span>Petugas</button>
+          <button class="nav-item" data-view="participants"><span class="nav-icon">♧</span>Peserta</button>
+          <button class="nav-item" data-view="matches"><span class="nav-icon">▥</span>Bagan & Partai</button>
+          <button class="nav-item" data-view="public-display"><span class="nav-icon">▣</span>Monitor Publik</button>
+          <button class="nav-item" data-view="workflow"><span class="nav-icon">◎</span>Alur & Peran</button>
         </nav>
         <p class="side-label">SISTEM</p>
         <nav class="nav-list">
           <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
         </nav>
-        <div class="sidebar-note"><strong>SERUMPUN MANAGEMENT</strong>Platform pengelolaan kejuaraan pencak silat untuk kebutuhan internal tim dan staf SERUMPUN.</div>
+        <div class="sidebar-note"><strong>SERUMPUN MANAGEMENT</strong>Demo publik untuk mengenal alur dan fitur platform pengelolaan kejuaraan pencak silat SERUMPUN.</div>
       </aside>
 
       <section class="main-content">
@@ -133,6 +137,71 @@
         <section class="section-view" id="view-staff">
           <div class="page-head"><div><p class="eyebrow">MANAJEMEN PENGGUNA</p><h2>Petugas</h2><p class="intro">Pengelolaan akun dan pembagian peran petugas.</p></div></div>
           <section class="panel"><div class="panel-head"><div><h3>Susunan Petugas</h3><p>Contoh kebutuhan personel kejuaraan</p></div></div><div class="table-wrap"><table><thead><tr><th>PERAN</th><th>JUMLAH</th><th>TUGAS UTAMA</th></tr></thead><tbody><tr><td>Dewan Gelanggang</td><td>02</td><td>Pengawasan dan kewenangan gelanggang</td></tr><tr><td>Operator Teknis</td><td>02</td><td>Pengelolaan teknis pertandingan</td></tr><tr><td>Operator Timer</td><td>04</td><td>Pengelolaan waktu pertandingan</td></tr><tr><td>Operator Monitor</td><td>02</td><td>Menampilkan informasi pertandingan</td></tr><tr><td>Juri</td><td>08</td><td>Petugas penilaian</td></tr><tr><td>Operator Streaming</td><td>Sesuai kebutuhan</td><td>Mengelola siaran langsung</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="section-view" id="view-participants">
+          <div class="page-head"><div><p class="eyebrow">DATA KEJUARAAN</p><h2>Peserta</h2><p class="intro">Contoh alur pendaftaran dan pemeriksaan kelengkapan administrasi peserta.</p></div></div>
+          <section class="panel"><div class="panel-head"><div><h3>Contoh Data Peserta</h3><p>Seluruh identitas di bawah merupakan data fiktif untuk demo.</p></div><span class="status active">DEMO</span></div>
+            <div class="table-wrap"><table><thead><tr><th>NAMA PESERTA</th><th>KONTINGEN</th><th>KELAS</th><th>ADMINISTRASI</th><th>STATUS</th></tr></thead><tbody>
+              <tr><td>Pesilat Contoh 01<small>REG-DEMO-001</small></td><td>Kontingen Merah</td><td>Pra Remaja · Tanding</td><td>Dokumen contoh lengkap</td><td><span class="status active">TERVERIFIKASI</span></td></tr>
+              <tr><td>Pesilat Contoh 02<small>REG-DEMO-002</small></td><td>Kontingen Biru</td><td>Remaja · Seni</td><td>Menunggu pemeriksaan</td><td><span class="status draft">PENDING</span></td></tr>
+            </tbody></table></div>
+            <div class="notice">Dalam sistem operasional, data peserta dapat dilengkapi dengan dokumen persyaratan, bukti pembayaran jika berlaku, dan kode/QR peserta setelah diterima.</div>
+          </section>
+        </section>
+
+        <section class="section-view" id="view-matches">
+          <div class="page-head"><div><p class="eyebrow">PENGELOLAAN PERTANDINGAN</p><h2>Bagan & Partai</h2><p class="intro">Gambaran pengaturan nomor pertandingan, bagan, dan urutan partai.</p></div></div>
+          <div class="content-grid">
+            <section class="panel"><div class="panel-head"><div><h3>Alur Penyusunan</h3><p>Contoh tahapan pengelolaan</p></div></div>
+              <div class="quick-list">
+                <div class="quick-row"><span class="quick-icon">01</span><div><strong>Tetapkan kategori dan kelas</strong><small>Atur kelompok usia, jenis pertandingan, dan kelas.</small></div></div>
+                <div class="quick-row"><span class="quick-icon">02</span><div><strong>Susun bagan pertandingan</strong><small>Kelola peserta dan hasil undian teknis.</small></div></div>
+                <div class="quick-row"><span class="quick-icon">03</span><div><strong>Atur nomor partai</strong><small>Sesuaikan urutan partai untuk kebutuhan gelanggang.</small></div></div>
+                <div class="quick-row"><span class="quick-icon">04</span><div><strong>Distribusikan ke gelanggang</strong><small>Operator melihat daftar partai sesuai penugasan.</small></div></div>
+              </div>
+            </section>
+            <section class="panel"><div class="panel-head"><div><h3>Contoh Partai</h3><p>Data simulasi</p></div></div>
+              <article class="event-card"><div><strong>Partai 001 · Tanding</strong><small>Kelas Remaja Putra · Babak Penyisihan</small></div><span class="status active">GEL. 1</span></article>
+              <article class="event-card"><div><strong>Partai 002 · Seni</strong><small>Seni Tunggal Putri · Babak Final</small></div><span class="status draft">GEL. 2</span></article>
+              <div class="notice">Fitur penilaian pertandingan belum diaktifkan pada tahap demo ini.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="section-view" id="view-public-display">
+          <div class="page-head"><div><p class="eyebrow">INFORMASI ARENA</p><h2>Monitor Publik</h2><p class="intro">Contoh informasi yang dapat ditampilkan kepada penonton dan ofisial.</p></div></div>
+          <section class="panel" style="background:linear-gradient(135deg,#172b49,#0b1528);border-color:rgba(201,168,92,.35)">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px"><div><p class="eyebrow">SERUMPUN DIGITAL SCORING</p><h3 style="font-family:Georgia,serif;font-size:24px;margin:0">GELANGGANG 1</h3></div><span class="status active">CONTOH TAMPILAN</span></div>
+            <div style="text-align:center;padding:25px 8px"><p class="eyebrow">PARTAI BERLANGSUNG</p><h2 style="font-family:Georgia,serif;font-size:clamp(25px,5vw,40px);margin:8px 0">PARTAI 001</h2><p style="color:var(--muted);font-size:12px">TANDING · REMAJA PUTRA · PENYISIHAN</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div style="padding:20px 12px;text-align:center;background:rgba(160,65,65,.18);border:1px solid rgba(220,110,110,.35)"><p style="color:#efaaaa;font-size:10px;letter-spacing:.15em">SUDUT MERAH</p><strong style="font-size:clamp(16px,3vw,23px)">PESILAT A</strong></div>
+              <div style="padding:20px 12px;text-align:center;background:rgba(60,105,170,.18);border:1px solid rgba(110,155,220,.35)"><p style="color:#a9c9f0;font-size:10px;letter-spacing:.15em">SUDUT BIRU</p><strong style="font-size:clamp(16px,3vw,23px)">PESILAT B</strong></div>
+            </div>
+            <p style="text-align:center;color:var(--muted);font-size:10px;margin:18px 0 0">Pratinjau desain monitor · bukan siaran atau skor pertandingan aktif</p>
+          </section>
+        </section>
+
+        <section class="section-view" id="view-workflow">
+          <div class="page-head"><div><p class="eyebrow">PENGENALAN SISTEM</p><h2>Alur & Peran</h2><p class="intro">Kenali pembagian tanggung jawab dalam pengelolaan kejuaraan.</p></div></div>
+          <section class="panel"><div class="panel-head"><div><h3>Alur Pengelolaan</h3><p>Dari persiapan hingga informasi gelanggang</p></div></div>
+            <div class="quick-list">
+              <div class="quick-row"><span class="quick-icon">1</span><div><strong>Super Admin</strong><small>Mengelola akses awal dan membuat akun Admin Event.</small></div></div>
+              <div class="quick-row"><span class="quick-icon">2</span><div><strong>Admin Event</strong><small>Mengelola kejuaraan, gelanggang, serta membuat atau menugaskan akun petugas sesuai kebutuhan.</small></div></div>
+              <div class="quick-row"><span class="quick-icon">3</span><div><strong>Petugas Gelanggang</strong><small>Menjalankan tugas sesuai peran dan penugasan pada gelanggang.</small></div></div>
+              <div class="quick-row"><span class="quick-icon">4</span><div><strong>Monitor Publik</strong><small>Menyajikan informasi partai dan identitas pertandingan.</small></div></div>
+            </div>
+          </section>
+          <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>Peran Petugas</h3><p>Penugasan mengikuti kebutuhan setiap kejuaraan</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>PERAN</th><th>TANGGUNG JAWAB</th></tr></thead><tbody>
+              <tr><td>Dewan Gelanggang</td><td>Pengawasan dan koordinasi jalannya kegiatan gelanggang.</td></tr>
+              <tr><td>Operator Teknis</td><td>Mengelola kebutuhan teknis pertandingan dan partai.</td></tr>
+              <tr><td>Operator Timer</td><td>Mengelola waktu pertandingan.</td></tr>
+              <tr><td>Operator Monitor</td><td>Mengatur informasi yang tampil pada monitor publik.</td></tr>
+              <tr><td>Juri</td><td>Menjalankan tugas penilaian sesuai ketentuan pertandingan.</td></tr>
+              <tr><td>Operator Streaming</td><td>Mengelola siaran langsung apabila dibutuhkan.</td></tr>
+            </tbody></table></div>
+          </section>
         </section>
 
         <section class="section-view" id="view-settings">
