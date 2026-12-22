@@ -247,6 +247,11 @@ const judgeSelect = document.getElementById("login-judge");
 const arenaStep = document.getElementById("arena-step");
 const judgeStep = document.getElementById("judge-step");
 const eventStep = document.getElementById("event-step");
+const roleStep = document.getElementById("login-role-grid").closest(".login-step");
+const credentialsStep = document.getElementById("login-credentials");
+const loginSubmit = document.getElementById("login-submit");
+const changeRoleButton = document.getElementById("change-role");
+
 document.querySelectorAll(".role-option").forEach((button) => button.addEventListener("click", () => {
   if (button.dataset.role === "operator_streaming" && !selectedEventStreaming) return;
   chosenLoginRole = button.dataset.role;
@@ -271,7 +276,31 @@ document.querySelectorAll(".role-option").forEach((button) => button.addEventLis
   const pinMode = !directAdmin;
   document.querySelector("label[for=password]").textContent = pinMode ? "PIN" : "PASSWORD";
   document.getElementById("password").inputMode = pinMode ? "numeric" : "text";
+
+  // Setelah kartu dipilih, kartu disembunyikan dan form login tampil di tempatnya.
+  roleStep.hidden = true;
+  credentialsStep.hidden = false;
+  loginSubmit.hidden = false;
+  changeRoleButton.hidden = false;
+  loginMessage.textContent = "";
 }));
+
+changeRoleButton.addEventListener("click", () => {
+  chosenLoginRole = "";
+  roleStep.hidden = false;
+  eventStep.hidden = true;
+  arenaStep.hidden = true;
+  judgeStep.hidden = true;
+  credentialsStep.hidden = true;
+  loginSubmit.hidden = true;
+  changeRoleButton.hidden = true;
+  eventSelect.required = false;
+  arenaSelect.required = false;
+  judgeSelect.required = false;
+  loginForm.reset();
+  document.querySelectorAll(".role-option").forEach((item) => item.classList.remove("selected"));
+  loginMessage.textContent = "";
+});
 async function loadLoginEvents() {
   try {
     const result = await api("/api/auth/login-options");
