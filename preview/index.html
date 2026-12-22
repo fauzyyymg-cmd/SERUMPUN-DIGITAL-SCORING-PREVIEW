@@ -3,215 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
+  <meta name="theme-color" content="#07090E">
   <title>SERUMPUN DIGITAL SCORING</title>
   <link rel="stylesheet" href="./assets/app.css">
-  <style>
-    body{background:#0b1528}
-    .shell{width:min(1440px,100% - 32px)}
-    .topbar{min-height:82px;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:13px}
-    .brand-mark{flex:0 0 46px}
-    .top-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px}
-    .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#75c99b;margin-right:7px}
-    .app-layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:25px;padding:25px 0 40px}
-    .sidebar{border-right:1px solid var(--line);padding:8px 18px 20px 0}
-    .side-label{font-size:9px;color:#8995a8;letter-spacing:.18em;font-weight:800;margin:18px 0 10px}
-    .nav-list{display:grid;gap:5px}
-    .nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:43px;padding:10px 12px;border:1px solid transparent;background:transparent;color:#c4ccda;text-align:left;font-size:11px;letter-spacing:.04em;font-weight:650;margin:0}
-    .nav-item .nav-icon{width:20px;text-align:center;color:#c9a85c;font-size:16px}
-    .nav-item.active{background:rgba(201,168,92,.12);border-color:rgba(201,168,92,.25);color:#f4efdf}
-    .sidebar-note{margin-top:28px;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);font-size:10px;line-height:1.7}
-    .sidebar-note strong{display:block;color:var(--gold);font-size:9px;letter-spacing:.13em;margin-bottom:5px}
-    .main-content{min-width:0}
-    .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:8px 0 25px}
-    .page-head h2{font-family:Georgia,serif;font-size:clamp(27px,4vw,38px);font-weight:500;margin:0;color:var(--cream)}
-    .page-head .intro{margin:7px 0 0}
-    .primary-btn,.outline-btn{width:auto;margin:0;white-space:nowrap}
-    .outline-btn{background:transparent;color:var(--cream);border-color:var(--line)}
-    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:22px}
-    .metric{padding:17px 18px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));min-width:0}
-    .metric-label{font-size:9px;letter-spacing:.13em;color:#9ca8b8;font-weight:750}
-    .metric-value{font-size:29px;color:var(--cream);font-family:Georgia,serif;margin-top:9px}
-    .metric-foot{font-size:10px;color:#8e9bad;margin-top:5px}
-    .content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:16px}
-    .panel{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:20px;min-width:0}
-    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-    .panel-head h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:0}
-    .panel-head p{margin:5px 0 0;color:var(--muted);font-size:11px}
-    .text-link{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}
-    .event-card{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}
-    .event-card:first-of-type{border-top:0}
-    .event-card strong{font-size:13px;display:block;color:var(--cream)}
-    .event-card small{display:block;color:var(--muted);font-size:10px;margin-top:6px}
-    .status{font-size:9px;letter-spacing:.1em;font-weight:800;white-space:nowrap}
-    .status.active{color:#83d3a7}.status.draft{color:#e5bd77}
-    .quick-list{display:grid;gap:0}
-    .quick-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
-    .quick-row:first-child{border-top:0}
-    .quick-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold);font-size:15px}
-    .quick-row strong{font-size:11px;display:block}
-    .quick-row small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
-    .section-view{display:none}.section-view.active{display:block}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:collapse;min-width:520px}
-    th{text-align:left;color:#9ca8b8;font-size:9px;letter-spacing:.12em;font-weight:750;padding:12px 10px;border-bottom:1px solid var(--line)}
-    td{padding:14px 10px;border-bottom:1px solid rgba(201,168,92,.13);font-size:11px;color:#e5e9ef}
-    td small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    .empty-hint{color:var(--muted);font-size:11px;line-height:1.7;padding:18px 0}
-    .form-panel{display:none;margin-bottom:18px}.form-panel.open{display:block}
-    .demo-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
-    .demo-form label{margin:0 0 7px}.demo-form input{min-width:0}
-    .notice{margin-top:18px;padding:11px 13px;border-left:2px solid var(--gold);background:rgba(201,168,92,.07);color:#b9c2cf;font-size:10px;line-height:1.6}
-    footer{margin-top:0}
-    @media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid{grid-template-columns:1fr}}
-    @media(max-width:650px){.shell{width:calc(100% - 22px)}.topbar{min-height:72px}.top-meta{font-size:0}.app-layout{grid-template-columns:1fr;gap:15px;padding-top:12px}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px;overflow-x:auto}.side-label,.sidebar-note{display:none}.nav-list{display:flex;min-width:max-content;gap:5px}.nav-item{width:auto;min-height:39px;padding:8px 11px;font-size:9px}.nav-item .nav-icon{width:auto}.page-head{align-items:flex-start;flex-direction:column;margin:12px 0 18px}.page-head .primary-btn{width:100%}.metric{padding:14px}.metric-value{font-size:25px}.panel{padding:15px}.demo-form{grid-template-columns:1fr}.demo-form button{width:100%}footer{font-size:8px}}
-  </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">S</div>
-        <div><p class="eyebrow">PUBLIC DEMO · COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
-      </div>
-      <div class="top-meta"><span><i class="live-dot"></i>WORKSPACE DEMO</span><span>v1.0 PREVIEW</span></div>
+      <div class="brand-mark">S</div>
+      <div><p class="eyebrow">INTERNAL COMPETITION MANAGEMENT</p><h1>SERUMPUN <span>DIGITAL SCORING</span></h1></div>
+      <span class="local-status"><i></i> LOCAL SYSTEM</span>
     </header>
 
-    <div class="app-layout">
-      <aside class="sidebar">
-        <p class="side-label">MENU UTAMA</p>
-        <nav class="nav-list" aria-label="Navigasi utama">
-          <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-          <button class="nav-item" data-view="events"><span class="nav-icon">▤</span>Kejuaraan</button>
-          <button class="nav-item" data-view="arenas"><span class="nav-icon">▧</span>Gelanggang</button>
-          <button class="nav-item" data-view="staff"><span class="nav-icon">♙</span>Petugas</button>
-          <button class="nav-item" data-view="participants"><span class="nav-icon">♧</span>Peserta</button>
-          <button class="nav-item" data-view="matches"><span class="nav-icon">▥</span>Bagan & Partai</button>
-          <button class="nav-item" data-view="public-display"><span class="nav-icon">▣</span>Monitor Publik</button>
-          <button class="nav-item" data-view="workflow"><span class="nav-icon">◎</span>Alur & Peran</button>
-        </nav>
-        <p class="side-label">SISTEM</p>
-        <nav class="nav-list">
-          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
-        </nav>
-        <div class="sidebar-note"><strong>SERUMPUN MANAGEMENT</strong>Demo publik untuk mengenal alur dan fitur platform pengelolaan kejuaraan pencak silat SERUMPUN.</div>
-      </aside>
+    <section id="login-view" class="login-wrap">
+      <div class="login-card login-card-wide">
+        <p class="eyebrow">AKSES INTERNAL SERUMPUN</p><h2>Masuk ke sistem</h2>
+        <p class="intro">Pilih penugasan sesuai akun yang diberikan oleh Admin Event.</p>
+        <form id="login-form">
+          <div class="login-step" id="event-step"><span class="step-number">01</span><div class="step-content"><label for="login-event">EVENT AKTIF</label><select id="login-event" name="event_id" required><option value="">Memuat daftar event...</option></select></div></div>
+          <div class="login-step"><span class="step-number">02</span><div class="step-content"><label>PILIH PERAN</label><div class="role-grid" id="login-role-grid">
+            <button type="button" class="role-option" data-role="admin_event"><span>▣</span>Admin Event (Utama)</button>
+            <button type="button" class="role-option" data-role="admin_pendaftaran"><span>▤</span>Admin Pendaftaran</button>
+            <button type="button" class="role-option" data-role="admin_keuangan"><span>◇</span>Admin Keuangan</button>
+            <button type="button" class="role-option" data-role="dewan_gelanggang"><span>◇</span>Dewan Gelanggang</button>
+            <button type="button" class="role-option" data-role="juri"><span>⚖</span>Juri</button>
+            <button type="button" class="role-option" data-role="operator_timer"><span>◷</span>Operator Timer</button>
+            <button type="button" class="role-option" data-role="operator_teknis"><span>⚙</span>Operator Teknis</button>
+            <button type="button" class="role-option" data-role="operator_monitor"><span>▤</span>Operator Monitor</button>
+            <button type="button" class="role-option" data-role="operator_streaming" hidden><span>◉</span>Operator Streaming</button>
+          </div></div></div>
+          <div class="login-step" id="arena-step" hidden><span class="step-number">03</span><div class="step-content"><label for="login-arena">PILIH GELANGGANG</label><select id="login-arena" name="arena_id"><option value="">Pilih gelanggang</option></select></div></div>
+          <div class="login-step" id="judge-step" hidden><span class="step-number">04</span><div class="step-content"><label for="login-judge">NOMOR JURI</label><select id="login-judge" name="judge_number"><option value="">Pilih nomor juri</option><option value="1">Juri 1</option><option value="2">Juri 2</option><option value="3">Juri 3</option><option value="4">Juri 4</option><option value="5">Juri 5</option></select></div></div>
+          <div class="login-credentials"><label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" required maxlength="32">
+          <label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+          <button id="login-submit" type="submit">MASUK KE SISTEM</button><p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <a class="super-login-link" href="/super-admin">Akses Super Admin <span>→</span></a>
+      </div>
+    </section>
 
-      <section class="main-content">
-        <section class="section-view active" id="view-dashboard">
-          <div class="page-head"><div><p class="eyebrow">WORKSPACE ADMIN EVENT</p><h2>Dashboard</h2><p class="intro">Ringkasan pengelolaan kejuaraan dan aktivitas gelanggang.</p></div><button class="primary-btn" data-go="events">+ KELOLA KEJUARAAN</button></div>
-          <div class="metric-grid">
-            <article class="metric"><div class="metric-label">TOTAL KEJUARAAN</div><div class="metric-value">02</div><div class="metric-foot">1 aktif · 1 persiapan</div></article>
-            <article class="metric"><div class="metric-label">GELANGGANG</div><div class="metric-value">04</div><div class="metric-foot">Terdaftar pada kejuaraan</div></article>
-            <article class="metric"><div class="metric-label">AKUN PETUGAS</div><div class="metric-value">18</div><div class="metric-foot">Akun terdaftar</div></article>
-            <article class="metric"><div class="metric-label">STATUS SISTEM</div><div class="metric-value" style="font-size:21px;color:#83d3a7">SIAP</div><div class="metric-foot">Mode pratinjau antarmuka</div></article>
+    <section id="workspace-view" hidden>
+      <div class="workspace-heading">
+        <div><p class="eyebrow">WORKSPACE INTERNAL</p><h2 id="welcome-title">Selamat datang</h2><p id="role-label" class="intro"></p></div>
+        <button id="logout-button" class="button-secondary" type="button">KELUAR</button>
+      </div>
+
+      <section id="super-admin-panel" class="management-panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">PENGELOLAAN AKUN</p><h3>Administrator Sistem</h3><p class="intro">Buat akun Admin Event, Admin Pendaftaran, dan Admin Keuangan.</p></div></div>
+        <form id="admin-event-form" class="form-grid">
+          <div><label for="admin-name">NAMA LENGKAP</label><input id="admin-name" name="display_name" required minlength="2" maxlength="80"></div>
+          <div><label for="admin-username">USERNAME</label><input id="admin-username" name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+"></div>
+          <div><label for="admin-role">JENIS ADMIN</label><select id="admin-role" name="role"><option value="admin_event">Admin Event (Utama)</option></select></div>
+          <div><label for="admin-password">PASSWORD AWAL</label><input id="admin-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+          <div class="form-action"><button type="submit">BUAT AKUN ADMIN</button></div>
+          <p id="admin-event-message" class="form-message full-row" role="status"></p>
+        </form>
+        <div class="list-heading"><h4>Daftar Administrator</h4><button id="refresh-admins" class="button-secondary small-button" type="button">MUAT ULANG</button></div>
+        <div id="admin-event-list" class="data-list"><p class="empty-state">Memuat akun...</p></div>
+      </section>
+
+      <section id="admin-panel" class="management-panel" hidden>
+        <div class="section-heading"><div><p class="eyebrow">PENGELOLAAN KEJUARAAN</p><h3>Event Saya</h3><p class="intro">Buat kejuaraan, lalu siapkan akun petugas sesuai kebutuhan.</p></div></div>
+        <form id="event-form" class="form-grid">
+          <div class="full-row"><label for="event-name">NAMA KEJUARAAN</label><input id="event-name" name="name" required minlength="3" maxlength="160"></div>
+          <div><label for="event-start">TANGGAL MULAI</label><input id="event-start" name="starts_on" type="date"></div>
+          <div><label for="event-end">TANGGAL SELESAI</label><input id="event-end" name="ends_on" type="date"></div><div class="full-row event-feature-toggle"><label><input type="checkbox" name="streaming_enabled" value="1"> AKTIFKAN FITUR OPERATOR STREAMING</label></div>
+          <div class="form-action"><button type="submit">BUAT KEJUARAAN</button></div>
+          <p id="event-message" class="form-message full-row" role="status"></p>
+        </form>
+        <div id="event-list" class="event-list"><p class="empty-state">Memuat kejuaraan...</p></div><section id="arena-config-section" class="staff-section" hidden><div class="list-heading"><div><p class="eyebrow">KONFIGURASI GELANGGANG</p><h4>Gelanggang &amp; Jumlah Juri</h4></div></div><form id="arena-form" class="form-grid"><div><label for="arena-name">NAMA GELANGGANG</label><input id="arena-name" name="name" required minlength="2" maxlength="60"></div><div><label for="arena-judge-count">JUMLAH JURI (1-10)</label><input id="arena-judge-count" name="judge_count" type="number" min="1" max="10" value="10" required></div><div class="form-action"><button type="submit">TAMBAH GELANGGANG</button></div><p id="arena-message" class="form-message full-row" role="status"></p></form><div id="arena-list" class="data-list"></div></section>
+        <section id="staff-section" class="staff-section" hidden>
+<div class="list-heading"><div><p class="eyebrow">PEMBAGIAN HAK AKSES</p><h4>Admin Pendaftaran &amp; Keuangan</h4></div></div>
+<form id="event-admin-form" class="form-grid">
+<div><label for="event-admin-name">NAMA LENGKAP</label><input id="event-admin-name" name="display_name" required minlength="2" maxlength="80"></div>
+<div><label for="event-admin-username">USERNAME</label><input id="event-admin-username" name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+"></div>
+<div><label for="event-admin-role">JENIS ADMIN</label><select id="event-admin-role" name="role" required><option value="admin_pendaftaran">Admin Pendaftaran</option><option value="admin_keuangan">Admin Keuangan</option></select></div>
+<div><label for="event-admin-password">PASSWORD AWAL</label><input id="event-admin-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></div>
+<div class="form-action"><button type="submit">BUAT AKUN ADMIN EVENT</button></div><p id="event-admin-message" class="form-message full-row" role="status"></p></form><div id="event-admin-list" class="data-list"></div>
+          <div class="list-heading"><div><p class="eyebrow">PENUGASAN PETUGAS</p><h4 id="selected-event-title">Petugas Event</h4></div></div>
+          <form id="staff-form" class="form-grid">
+            <div><label for="staff-name">NAMA PETUGAS</label><input id="staff-name" name="display_name" required minlength="2" maxlength="80"></div>
+            <div><label for="staff-username">USERNAME</label><input id="staff-username" name="username" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]+"></div>
+            <div><label for="staff-role">PERAN</label><select id="staff-role" name="role" required>
+              <option value="dewan_gelanggang">Dewan Gelanggang</option><option value="operator_teknis">Operator Teknis</option><option value="operator_timer">Operator Timer</option><option value="operator_monitor">Operator Monitor</option><option value="juri">Juri</option><option value="operator_streaming">Operator Streaming</option>
+            </select></div>
+            <div><label for="staff-password">PIN AWAL (4-8 ANGKA)</label><input id="staff-password" name="password" type="password" required minlength="4" maxlength="8" pattern="[0-9]{4,8}" inputmode="numeric" autocomplete="new-password"></div>
+              <div class="form-action"><button type="submit">BUAT AKUN PETUGAS</button></div>
+            <p id="staff-message" class="form-message full-row" role="status"></p>
+          </form>
+          <div class="reuse-staff">
+            <div class="list-heading"><div><p class="eyebrow">AKUN YANG SUDAH ADA</p><h4>Tugaskan akun petugas ke kejuaraan ini</h4></div></div>
+            <form id="reuse-staff-form" class="form-grid">
+              <div><label for="reuse-staff-account">PILIH AKUN PETUGAS</label><select id="reuse-staff-account" name="user_id" required><option value="">Pilih akun petugas</option></select></div>
+              <div><label for="reuse-staff-role">PERAN PADA KEJUARAAN INI</label><select id="reuse-staff-role" name="role" required>
+                <option value="dewan_gelanggang">Dewan Gelanggang</option><option value="operator_teknis">Operator Teknis</option><option value="operator_timer">Operator Timer</option><option value="operator_monitor">Operator Monitor</option><option value="juri">Juri</option><option value="operator_streaming">Operator Streaming</option>
+              </select></div>
+              <div class="form-action"><button type="submit">TUGASKAN AKUN YANG ADA</button></div>
+              <p id="reuse-staff-message" class="form-message full-row" role="status"></p>
+            </form>
           </div>
-          <div class="content-grid">
-            <section class="panel"><div class="panel-head"><div><h3>Kejuaraan Terbaru</h3><p>Daftar kegiatan yang dikelola</p></div><span class="text-link" data-go="events">LIHAT SEMUA</span></div>
-              <article class="event-card"><div><strong>Kejuaraan Internal SERUMPUN</strong><small>15–17 Desember 2026 · 2 Gelanggang</small></div><span class="status active">AKTIF</span></article>
-              <article class="event-card"><div><strong>Uji Coba Sistem Penilaian</strong><small>Dalam persiapan · 2 Gelanggang</small></div><span class="status draft">PERSIAPAN</span></article>
-            </section>
-            <section class="panel"><div class="panel-head"><div><h3>Akses Cepat</h3><p>Menu pengelolaan utama</p></div></div>
-              <div class="quick-list">
-                <div class="quick-row" data-go="events"><span class="quick-icon">▤</span><div><strong>Kelola Kejuaraan</strong><small>Buat dan atur kegiatan</small></div></div>
-                <div class="quick-row" data-go="arenas"><span class="quick-icon">▧</span><div><strong>Kelola Gelanggang</strong><small>Atur gelanggang kejuaraan</small></div></div>
-                <div class="quick-row" data-go="staff"><span class="quick-icon">♙</span><div><strong>Kelola Petugas</strong><small>Atur akun dan peran</small></div></div>
-              </div>
-            </section>
-          </div>
-          <div class="notice">Tampilan ini menggunakan data contoh agar alur dan desain aplikasi dapat ditinjau. Belum terhubung ke server maupun database.</div>
-        </section>
-
-        <section class="section-view" id="view-events">
-          <div class="page-head"><div><p class="eyebrow">MANAJEMEN KEGIATAN</p><h2>Kejuaraan</h2><p class="intro">Buat dan kelola kejuaraan internal SERUMPUN.</p></div><button class="primary-btn" id="toggle-event-form">+ TAMBAH KEJUARAAN</button></div>
-          <section class="panel form-panel" id="event-form-panel"><div class="panel-head"><div><h3>Kejuaraan Baru</h3><p>Form simulasi pembuatan kejuaraan</p></div></div><form class="demo-form" id="demo-event-form"><div><label for="demo-event-name">NAMA KEJUARAAN</label><input id="demo-event-name" required placeholder="Masukkan nama kejuaraan"></div><div><label for="demo-event-date">TANGGAL MULAI</label><input id="demo-event-date" type="date" required></div><button type="submit">SIMPAN CONTOH</button></form></section>
-          <section class="panel"><div class="panel-head"><div><h3>Daftar Kejuaraan</h3><p>Seluruh kejuaraan pada workspace</p></div></div><div class="table-wrap"><table><thead><tr><th>NAMA KEJUARAAN</th><th>TANGGAL</th><th>GELANGGANG</th><th>STATUS</th></tr></thead><tbody id="event-table"><tr><td>Kejuaraan Internal SERUMPUN<small>ID: EVT-2026-001</small></td><td>15–17 Des 2026</td><td>2</td><td><span class="status active">AKTIF</span></td></tr><tr><td>Uji Coba Sistem Penilaian<small>ID: EVT-2026-002</small></td><td>Belum ditentukan</td><td>2</td><td><span class="status draft">PERSIAPAN</span></td></tr></tbody></table></div></section>
-        </section>
-
-        <section class="section-view" id="view-arenas">
-          <div class="page-head"><div><p class="eyebrow">OPERASIONAL KEJUARAAN</p><h2>Gelanggang</h2><p class="intro">Daftar gelanggang dan kesiapan perangkat operasional.</p></div></div>
-          <section class="panel"><div class="panel-head"><div><h3>Daftar Gelanggang</h3><p>Contoh konfigurasi gelanggang</p></div></div><div class="table-wrap"><table><thead><tr><th>GELANGGANG</th><th>KEJUARAAN</th><th>OPERATOR</th><th>STATUS</th></tr></thead><tbody><tr><td>Gelanggang 1<small>Arena utama</small></td><td>Kejuaraan Internal SERUMPUN</td><td>Operator Teknis 01</td><td><span class="status active">SIAP</span></td></tr><tr><td>Gelanggang 2<small>Arena pendamping</small></td><td>Kejuaraan Internal SERUMPUN</td><td>Operator Teknis 02</td><td><span class="status active">SIAP</span></td></tr><tr><td>Gelanggang 3</td><td>Uji Coba Sistem Penilaian</td><td>Belum ditugaskan</td><td><span class="status draft">PERSIAPAN</span></td></tr><tr><td>Gelanggang 4</td><td>Uji Coba Sistem Penilaian</td><td>Belum ditugaskan</td><td><span class="status draft">PERSIAPAN</span></td></tr></tbody></table></div></section>
-        </section>
-
-        <section class="section-view" id="view-staff">
-          <div class="page-head"><div><p class="eyebrow">MANAJEMEN PENGGUNA</p><h2>Petugas</h2><p class="intro">Pengelolaan akun dan pembagian peran petugas.</p></div></div>
-          <section class="panel"><div class="panel-head"><div><h3>Susunan Petugas</h3><p>Contoh kebutuhan personel kejuaraan</p></div></div><div class="table-wrap"><table><thead><tr><th>PERAN</th><th>JUMLAH</th><th>TUGAS UTAMA</th></tr></thead><tbody><tr><td>Dewan Gelanggang</td><td>02</td><td>Pengawasan dan kewenangan gelanggang</td></tr><tr><td>Operator Teknis</td><td>02</td><td>Pengelolaan teknis pertandingan</td></tr><tr><td>Operator Timer</td><td>04</td><td>Pengelolaan waktu pertandingan</td></tr><tr><td>Operator Monitor</td><td>02</td><td>Menampilkan informasi pertandingan</td></tr><tr><td>Juri</td><td>08</td><td>Petugas penilaian</td></tr><tr><td>Operator Streaming</td><td>Sesuai kebutuhan</td><td>Mengelola siaran langsung</td></tr></tbody></table></div></section>
-        </section>
-
-        <section class="section-view" id="view-participants">
-          <div class="page-head"><div><p class="eyebrow">DATA KEJUARAAN</p><h2>Peserta</h2><p class="intro">Contoh alur pendaftaran dan pemeriksaan kelengkapan administrasi peserta.</p></div></div>
-          <section class="panel"><div class="panel-head"><div><h3>Contoh Data Peserta</h3><p>Seluruh identitas di bawah merupakan data fiktif untuk demo.</p></div><span class="status active">DEMO</span></div>
-            <div class="table-wrap"><table><thead><tr><th>NAMA PESERTA</th><th>KONTINGEN</th><th>KELAS</th><th>ADMINISTRASI</th><th>STATUS</th></tr></thead><tbody>
-              <tr><td>Pesilat Contoh 01<small>REG-DEMO-001</small></td><td>Kontingen Merah</td><td>Pra Remaja · Tanding</td><td>Dokumen contoh lengkap</td><td><span class="status active">TERVERIFIKASI</span></td></tr>
-              <tr><td>Pesilat Contoh 02<small>REG-DEMO-002</small></td><td>Kontingen Biru</td><td>Remaja · Seni</td><td>Menunggu pemeriksaan</td><td><span class="status draft">PENDING</span></td></tr>
-            </tbody></table></div>
-            <div class="notice">Dalam sistem operasional, data peserta dapat dilengkapi dengan dokumen persyaratan, bukti pembayaran jika berlaku, dan kode/QR peserta setelah diterima.</div>
-          </section>
-        </section>
-
-        <section class="section-view" id="view-matches">
-          <div class="page-head"><div><p class="eyebrow">PENGELOLAAN PERTANDINGAN</p><h2>Bagan & Partai</h2><p class="intro">Gambaran pengaturan nomor pertandingan, bagan, dan urutan partai.</p></div></div>
-          <div class="content-grid">
-            <section class="panel"><div class="panel-head"><div><h3>Alur Penyusunan</h3><p>Contoh tahapan pengelolaan</p></div></div>
-              <div class="quick-list">
-                <div class="quick-row"><span class="quick-icon">01</span><div><strong>Tetapkan kategori dan kelas</strong><small>Atur kelompok usia, jenis pertandingan, dan kelas.</small></div></div>
-                <div class="quick-row"><span class="quick-icon">02</span><div><strong>Susun bagan pertandingan</strong><small>Kelola peserta dan hasil undian teknis.</small></div></div>
-                <div class="quick-row"><span class="quick-icon">03</span><div><strong>Atur nomor partai</strong><small>Sesuaikan urutan partai untuk kebutuhan gelanggang.</small></div></div>
-                <div class="quick-row"><span class="quick-icon">04</span><div><strong>Distribusikan ke gelanggang</strong><small>Operator melihat daftar partai sesuai penugasan.</small></div></div>
-              </div>
-            </section>
-            <section class="panel"><div class="panel-head"><div><h3>Contoh Partai</h3><p>Data simulasi</p></div></div>
-              <article class="event-card"><div><strong>Partai 001 · Tanding</strong><small>Kelas Remaja Putra · Babak Penyisihan</small></div><span class="status active">GEL. 1</span></article>
-              <article class="event-card"><div><strong>Partai 002 · Seni</strong><small>Seni Tunggal Putri · Babak Final</small></div><span class="status draft">GEL. 2</span></article>
-              <div class="notice">Fitur penilaian pertandingan belum diaktifkan pada tahap demo ini.</div>
-            </section>
-          </div>
-        </section>
-
-        <section class="section-view" id="view-public-display">
-          <div class="page-head"><div><p class="eyebrow">INFORMASI ARENA</p><h2>Monitor Publik</h2><p class="intro">Contoh informasi yang dapat ditampilkan kepada penonton dan ofisial.</p></div></div>
-          <section class="panel" style="background:linear-gradient(135deg,#172b49,#0b1528);border-color:rgba(201,168,92,.35)">
-            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:15px"><div><p class="eyebrow">SERUMPUN DIGITAL SCORING</p><h3 style="font-family:Georgia,serif;font-size:24px;margin:0">GELANGGANG 1</h3></div><span class="status active">CONTOH TAMPILAN</span></div>
-            <div style="text-align:center;padding:25px 8px"><p class="eyebrow">PARTAI BERLANGSUNG</p><h2 style="font-family:Georgia,serif;font-size:clamp(25px,5vw,40px);margin:8px 0">PARTAI 001</h2><p style="color:var(--muted);font-size:12px">TANDING · REMAJA PUTRA · PENYISIHAN</p></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-              <div style="padding:20px 12px;text-align:center;background:rgba(160,65,65,.18);border:1px solid rgba(220,110,110,.35)"><p style="color:#efaaaa;font-size:10px;letter-spacing:.15em">SUDUT MERAH</p><strong style="font-size:clamp(16px,3vw,23px)">PESILAT A</strong></div>
-              <div style="padding:20px 12px;text-align:center;background:rgba(60,105,170,.18);border:1px solid rgba(110,155,220,.35)"><p style="color:#a9c9f0;font-size:10px;letter-spacing:.15em">SUDUT BIRU</p><strong style="font-size:clamp(16px,3vw,23px)">PESILAT B</strong></div>
-            </div>
-            <p style="text-align:center;color:var(--muted);font-size:10px;margin:18px 0 0">Pratinjau desain monitor · bukan siaran atau skor pertandingan aktif</p>
-          </section>
-        </section>
-
-        <section class="section-view" id="view-workflow">
-          <div class="page-head"><div><p class="eyebrow">PENGENALAN SISTEM</p><h2>Alur & Peran</h2><p class="intro">Kenali pembagian tanggung jawab dalam pengelolaan kejuaraan.</p></div></div>
-          <section class="panel"><div class="panel-head"><div><h3>Alur Pengelolaan</h3><p>Dari persiapan hingga informasi gelanggang</p></div></div>
-            <div class="quick-list">
-              <div class="quick-row"><span class="quick-icon">1</span><div><strong>Super Admin</strong><small>Mengelola akses awal dan membuat akun Admin Event.</small></div></div>
-              <div class="quick-row"><span class="quick-icon">2</span><div><strong>Admin Event</strong><small>Mengelola kejuaraan, gelanggang, serta membuat atau menugaskan akun petugas sesuai kebutuhan.</small></div></div>
-              <div class="quick-row"><span class="quick-icon">3</span><div><strong>Petugas Gelanggang</strong><small>Menjalankan tugas sesuai peran dan penugasan pada gelanggang.</small></div></div>
-              <div class="quick-row"><span class="quick-icon">4</span><div><strong>Monitor Publik</strong><small>Menyajikan informasi partai dan identitas pertandingan.</small></div></div>
-            </div>
-          </section>
-          <section class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>Peran Petugas</h3><p>Penugasan mengikuti kebutuhan setiap kejuaraan</p></div></div>
-            <div class="table-wrap"><table><thead><tr><th>PERAN</th><th>TANGGUNG JAWAB</th></tr></thead><tbody>
-              <tr><td>Dewan Gelanggang</td><td>Pengawasan dan koordinasi jalannya kegiatan gelanggang.</td></tr>
-              <tr><td>Operator Teknis</td><td>Mengelola kebutuhan teknis pertandingan dan partai.</td></tr>
-              <tr><td>Operator Timer</td><td>Mengelola waktu pertandingan.</td></tr>
-              <tr><td>Operator Monitor</td><td>Mengatur informasi yang tampil pada monitor publik.</td></tr>
-              <tr><td>Juri</td><td>Menjalankan tugas penilaian sesuai ketentuan pertandingan.</td></tr>
-              <tr><td>Operator Streaming</td><td>Mengelola siaran langsung apabila dibutuhkan.</td></tr>
-            </tbody></table></div>
-          </section>
-        </section>
-
-        <section class="section-view" id="view-settings">
-          <div class="page-head"><div><p class="eyebrow">KONFIGURASI</p><h2>Pengaturan</h2><p class="intro">Informasi sistem dan identitas workspace.</p></div></div>
-          <section class="panel"><div class="panel-head"><div><h3>Identitas Sistem</h3><p>Informasi aplikasi</p></div></div><div class="quick-list"><div class="quick-row"><div><strong>Nama aplikasi</strong><small>SERUMPUN DIGITAL SCORING</small></div></div><div class="quick-row"><div><strong>Penggunaan</strong><small>Internal tim dan staf SERUMPUN</small></div></div><div class="quick-row"><div><strong>Penyimpanan</strong><small>SQLite lokal pada server operasional</small></div></div><div class="quick-row"><div><strong>Status preview</strong><small>Antarmuka statis · belum terhubung backend</small></div></div></div></section>
+          <div id="staff-list" class="data-list"><p class="empty-state">Pilih kejuaraan.</p></div>
         </section>
       </section>
-    </div>
-    <footer><span>BEYOND EVENT, POWERED BY TECHNOLOGY</span><span>SERUMPUN DIGITAL SCORING · WEB PREVIEW</span></footer>
+
+      <section id="admin-pendaftaran-panel" class="management-panel" hidden><div class="section-heading"><div><p class="eyebrow">ADMINISTRASI KEJUARAAN</p><h3>Admin Pendaftaran</h3><p class="intro">Ruang kerja khusus pengelolaan kontingen, atlet, pelatih, dokumen, dan verifikasi pendaftaran.</p></div></div><div id="admin-pendaftaran-events" class="data-list"><article class="data-row"><div><strong>Modul Pendaftaran</strong><span>Hak akses terpisah dari pengaturan event dan keuangan.</span></div></article></div></section><section id="admin-keuangan-panel" class="management-panel" hidden><div class="section-heading"><div><p class="eyebrow">ADMINISTRASI KEUANGAN</p><h3>Admin Keuangan</h3><p class="intro">Ruang kerja khusus biaya pendaftaran, pembayaran, bukti transaksi, dan laporan keuangan.</p></div></div><div id="admin-keuangan-events" class="data-list"><article class="data-row"><div><strong>Modul Keuangan</strong><span>Hak akses terpisah dari data atlet dan konfigurasi event.</span></div></article></div></section>
+      <section id="staff-panel" class="management-panel" hidden>
+        <p class="eyebrow">AKSES PETUGAS</p><h3>Akun Petugas</h3><p class="intro">Panel operasional petugas akan disiapkan pada tahap berikutnya.</p>
+      </section>
+    </section>
+    <footer><span>BEYOND EVENT, POWERED BY TECHNOLOGY</span><span id="system-version">Memeriksa server...</span></footer>
   </main>
-  <script src="./preview.js"></script>
+  <script src="./assets/app.js"></script>
 </body>
 </html>
