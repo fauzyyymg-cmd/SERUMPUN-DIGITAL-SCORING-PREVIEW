@@ -1,14 +1,17 @@
 :root {
   color-scheme: dark;
-  --navy: #101d35;
-  --cream: #f4efdf;
-  --gold: #c9a85c;
-  --muted: #aab4c2;
-  --line: rgba(201, 168, 92, .22);
+  --black: #07090E;
+  --navy: #0F1624;
+  --blue: #0284C7;
+  --gold: #F59E0B;
+  --white: #FFFFFF;
+  --cream: #FFFFFF;
+  --muted: #A8B4C5;
+  --line: rgba(245, 158, 11, .24);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% 0%, #233a5a 0, var(--navy) 48%); color: var(--cream); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 78% 0%, rgba(2,132,199,.18) 0, var(--navy) 38%, var(--black) 78%); color: var(--white); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
 .topbar { min-height: 100px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); }
 .brand-mark { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold); font-family: Georgia, serif; font-size: 27px; }
@@ -26,7 +29,7 @@ label { display: block; margin: 8px 0 7px; color: var(--gold); font-size: 10px; 
 input, select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(244,239,223,.2); border-radius: 0; background: rgba(5,12,24,.42); color: var(--cream); font: inherit; }
 select option { background: var(--navy); }
 input:focus, select:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
-button { min-height: 43px; margin-top: 8px; padding: 10px 15px; border: 1px solid var(--gold); background: var(--gold); color: #101d35; font-size: 10px; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
+button { min-height: 43px; margin-top: 8px; padding: 10px 15px; border: 1px solid var(--gold); background: var(--gold); color: var(--black); font-size: 10px; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
 button:disabled { opacity: .55; cursor: wait; }
 .form-message { min-height: 18px; margin: 3px 0 0; color: #e5bd77; font-size: 12px; line-height: 1.5; }
 .error-message { color: #f0a09a; }
@@ -62,3 +65,32 @@ button:disabled { opacity: .55; cursor: wait; }
 footer { display: flex; justify-content: space-between; gap: 12px; padding: 28px 0; margin-top: 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; letter-spacing: .1em; }
 @media (max-width: 680px) { .shell { width: min(100% - 24px, 1120px); } .form-grid { grid-template-columns: 1fr; } .full-row { grid-column: auto; } .module-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 430px) { .local-status { font-size: 0; } footer { flex-direction: column; } .workspace-heading { align-items: flex-start; } .data-row, .event-row { align-items: flex-start; } .data-row .status-active, .data-row .status-inactive { padding-top: 3px; } }
+
+/* Staged login */
+.login-card-wide{width:min(620px,100%);padding:clamp(20px,4vw,36px);box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.login-step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;margin:5px 0 10px}
+.step-number{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);color:var(--gold);font-size:11px;font-weight:800}
+.step-content{min-width:0}
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.role-option{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:10px 12px;border:1px solid rgba(244,239,223,.16);background:rgba(5,12,24,.34);color:var(--cream);text-align:left;letter-spacing:.02em;font-size:11px}
+.role-option span{color:var(--gold);font-size:17px;width:20px;text-align:center}
+.role-option.selected{border-color:var(--gold);background:rgba(201,168,92,.13);color:#fff}
+.login-credentials{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;padding-top:12px;border-top:1px solid var(--line)}
+.login-credentials label{grid-column:span 1}
+.super-login-link{display:block;margin-top:20px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;text-decoration:none}
+.super-login-link span{float:right;color:var(--gold)}
+@media(max-width:520px){.role-grid{grid-template-columns:1fr 1fr}.role-option{font-size:10px;padding:9px 7px}.login-credentials{grid-template-columns:1fr}.login-credentials label{margin-bottom:-5px}}
+
+/* Bangka Belitung identity and login motion */
+.login-card,.management-panel{background:linear-gradient(145deg,rgba(15,22,36,.97),rgba(7,9,14,.98));border-color:rgba(2,132,199,.28);box-shadow:0 24px 80px rgba(0,0,0,.38)}
+.brand-mark{background:linear-gradient(145deg,rgba(2,132,199,.14),transparent)}
+.role-option.selected{border-color:var(--blue);background:rgba(2,132,199,.16);box-shadow:inset 3px 0 0 var(--blue)}
+.login-step:not([hidden]){animation:stepDrop .34s cubic-bezier(.2,.75,.25,1) both}
+@keyframes stepDrop{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+.event-feature-toggle label{display:flex;align-items:center;gap:10px;color:var(--muted);letter-spacing:.06em}
+.event-feature-toggle input{width:17px;min-height:17px;accent-color:var(--blue)}
+.super-login-link{color:#d5deea}.super-login-link:hover{color:var(--gold)}
+.super-admin-portal{background:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.12),transparent 42%),var(--black)}
+.super-admin-portal .login-card{border-color:rgba(245,158,11,.48);box-shadow:0 24px 90px rgba(0,0,0,.55),0 0 36px rgba(245,158,11,.07)}
+.super-admin-portal button{background:linear-gradient(110deg,#F59E0B,#fbbf24);color:#07090E}
+@media(prefers-reduced-motion:reduce){.login-step:not([hidden]){animation:none}}
