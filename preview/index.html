@@ -20,7 +20,7 @@
         <p class="eyebrow">AKSES INTERNAL SERUMPUN</p><h2>Masuk ke sistem</h2>
         <p class="intro">Pilih penugasan sesuai akun yang diberikan oleh Admin Event.</p>
         <form id="login-form">
-          <div class="login-step" id="event-step"><span class="step-number">01</span><div class="step-content"><label for="login-event">EVENT AKTIF</label><select id="login-event" name="event_id" required><option value="">Memuat daftar event...</option></select></div></div>
+          <div class="login-step" id="event-step" hidden><span class="step-number">01</span><div class="step-content"><label for="login-event">EVENT AKTIF</label><select id="login-event" name="event_id" required><option value="">Memuat daftar event...</option></select></div></div>
           <div class="login-step"><span class="step-number">02</span><div class="step-content"><label>PILIH PERAN</label><div class="role-grid" id="login-role-grid">
             <button type="button" class="role-option" data-role="admin_event"><span>▣</span>Admin Event (Utama)</button>
             <button type="button" class="role-option" data-role="admin_pendaftaran"><span>▤</span>Admin Pendaftaran</button>
@@ -32,11 +32,12 @@
             <button type="button" class="role-option" data-role="operator_monitor"><span>▤</span>Operator Monitor</button>
             <button type="button" class="role-option" data-role="operator_streaming" hidden><span>◉</span>Operator Streaming</button>
           </div></div></div>
+          <button id="change-role" class="button-secondary small-button" type="button" hidden>← GANTI KARTU</button>
           <div class="login-step" id="arena-step" hidden><span class="step-number">03</span><div class="step-content"><label for="login-arena">PILIH GELANGGANG</label><select id="login-arena" name="arena_id"><option value="">Pilih gelanggang</option></select></div></div>
           <div class="login-step" id="judge-step" hidden><span class="step-number">04</span><div class="step-content"><label for="login-judge">NOMOR JURI</label><select id="login-judge" name="judge_number"><option value="">Pilih nomor juri</option><option value="1">Juri 1</option><option value="2">Juri 2</option><option value="3">Juri 3</option><option value="4">Juri 4</option><option value="5">Juri 5</option></select></div></div>
-          <div class="login-credentials"><label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" required maxlength="32">
+          <div class="login-credentials" id="login-credentials" hidden><label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" required maxlength="32">
           <label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
-          <button id="login-submit" type="submit">MASUK KE SISTEM</button><p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+          <button id="login-submit" type="submit" hidden>MASUK KE SISTEM</button><p id="login-message" class="form-message" role="status" aria-live="polite"></p>
         </form>
         <a class="super-login-link" href="/super-admin">Akses Super Admin <span>→</span></a>
       </div>
